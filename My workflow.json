@@ -1,0 +1,88 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "triggerOn": "specificFolder",
+        "folderToWatch": {
+          "__rl": true,
+          "value": "1yYCUnbPYj7Wyhcz4Q0q80dE1XMx3XHHs",
+          "mode": "list",
+          "cachedResultName": "Accusaga",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1yYCUnbPYj7Wyhcz4Q0q80dE1XMx3XHHs"
+        },
+        "event": "={{ \"fileCreated\" }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDriveTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "03cffdbf-03ae-4f76-b3ac-fa798158005a",
+      "name": "Google Drive Trigger",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "69YU2cLg0wdB5TXT",
+          "name": "Google Drive OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "1390544301",
+        "text": "=New file in Google Drive: {{ $json.name }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "a88b7bc9-ab0e-4a51-83c6-831bf0d8723a",
+      "name": "Send a text message",
+      "webhookId": "7fde5f16-a617-42f7-88c7-855254f12790",
+      "credentials": {
+        "telegramApi": {
+          "id": "CLfEO4Hes5iAHpbD",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Drive Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "a7e25b48-6a43-4aec-808b-adb7c3f3853b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b1747196cd4f4c47cc5f2846b7404bcf23f0cf965110f37307c114aee8e96efa"
+  },
+  "id": "nhfJTz79Fo3WiCoI",
+  "tags": []
+}
